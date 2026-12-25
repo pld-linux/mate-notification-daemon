@@ -6,15 +6,16 @@
 Summary:	Notification daemon for MATE Desktop
 Summary(pl.UTF-8):	Demon powiadomień dla środowiska MATE Desktop
 Name:		mate-notification-daemon
-Version:	1.28.3
-Release:	2
+Version:	1.28.5
+Release:	1
 License:	GPL v2+
 Group:		Applications/System
-Source0:	https://pub.mate-desktop.org/releases/1.28/%{name}-%{version}.tar.xz
-# Source0-md5:	1e8dc6ea2e09c15fc4304a78bc68b2c5
+#Source0Download: https://github.com/mate-desktop/mate-notification-daemon/releases
+Source0:	https://github.com/mate-desktop/mate-notification-daemon/releases/download/v%{version}/%{name}-%{version}.tar.xz
+# Source0-md5:	5e09e20e8f7a33475d4a1067c77120e9
 URL:		https://wiki.mate-desktop.org/mate-desktop/components/mate-notification-daemon/
 BuildRequires:	autoconf >= 2.63
-BuildRequires:	automake >= 1:1.10
+BuildRequires:	automake >= 1:1.11
 BuildRequires:	dbus-devel >= 0.78
 BuildRequires:	desktop-file-utils
 BuildRequires:	gdk-pixbuf2-devel >= 2.22.0
@@ -28,7 +29,7 @@ BuildRequires:	libnotify-devel
 BuildRequires:	libtool >= 2:2.2.6
 BuildRequires:	libxml2-devel >= 1:2.9.0
 BuildRequires:	libxml2-progs >= 1:2.9.0
-BuildRequires:	libwnck-devel >= 3.0.0
+BuildRequires:	libwnck-devel >= 43.0
 BuildRequires:	mate-common
 BuildRequires:	mate-desktop-devel >= 1.17.0
 BuildRequires:	mate-panel-devel >= 1.17.0
@@ -36,15 +37,16 @@ BuildRequires:	pkgconfig
 BuildRequires:	tar >= 1:1.22
 BuildRequires:	xorg-lib-libX11-devel
 BuildRequires:	xz
-Requires:	dbus >= 0.78
-Requires:	gdk-pixbuf2 >= 2.22.0
-Requires:	glib2 >= 1:2.68.0
+Requires:	dbus%{?_isa} >= 0.78
+Requires:	gdk-pixbuf2%{?_isa} >= 2.22.0
+Requires:	glib2%{?_isa} >= 1:2.68.0
 Requires:	gsettings-desktop-schemas
-Requires:	gtk+3 >= 3.22.0
+Requires:	gtk+3%{?_isa} >= 3.22.0
 Requires:	gtk-update-icon-cache
 Requires:	hicolor-icon-theme
-Requires:	libcanberra-gtk3 >= 0.4
-Requires:	libxml2 >= 1:2.9.0
+Requires:	libcanberra-gtk3%{?_isa} >= 0.4
+Requires:	libwnck%{?_isa} >= 43.0
+Requires:	libxml2%{?_isa} >= 1:2.9.0
 Provides:	dbus(org.freedesktop.Notifications)
 Requires(post,postun):	/sbin/ldconfig
 Suggests:	mate-applet-notification
@@ -66,10 +68,10 @@ Demon powiadomień dla środowiska MATE Desktop.
 %package -n mate-applet-notification
 Summary:	Notification Daemon applet for MATE Desktop
 Summary(pl.UTF-8):	Aplet demona powiadomień dla środowiska MATE Desktop
-Requires:	%{name} = %{version}-%{release}
-Requires:	glib2 >= 1:2.68.0
-Requires:	mate-desktop >= 1.17.0
-Requires:	mate-panel-libs >= 1.17.0
+Requires:	%{name}%{?_isa} = %{version}-%{release}
+Requires:	glib2%{?_isa} >= 1:2.68.0
+Requires:	mate-desktop%{?_isa} >= 1.17.0
+Requires:	mate-panel-libs%{?_isa} >= 1.17.0
 
 %description -n mate-applet-notification
 Notification Daemon applet for MATE Desktop.
@@ -82,7 +84,7 @@ Aplet demona powiadomień dla środowiska MATE Desktop.
 
 %build
 %{__libtoolize}
-%{__aclocal}
+%{__aclocal} -I m4
 %{__autoconf}
 %{__autoheader}
 %{__automake}
@@ -129,10 +131,10 @@ rm -rf $RPM_BUILD_ROOT
 %attr(755,root,root) %{_libexecdir}/mate-notification-daemon
 %dir %{_libdir}/%{name}
 %dir %{_libdir}/%{name}/engines
-%attr(755,root,root) %{_libdir}/%{name}/engines/libcoco.so
-%attr(755,root,root) %{_libdir}/%{name}/engines/libnodoka.so
-%attr(755,root,root) %{_libdir}/%{name}/engines/libslider.so
-%attr(755,root,root) %{_libdir}/%{name}/engines/libstandard.so
+%{_libdir}/%{name}/engines/libcoco.so
+%{_libdir}/%{name}/engines/libnodoka.so
+%{_libdir}/%{name}/engines/libslider.so
+%{_libdir}/%{name}/engines/libstandard.so
 /etc/xdg/autostart/mate-notification-daemon.desktop
 %{_datadir}/dbus-1/services/org.freedesktop.mate.Notifications.service
 %{_datadir}/glib-2.0/schemas/org.mate.NotificationDaemon.gschema.xml
